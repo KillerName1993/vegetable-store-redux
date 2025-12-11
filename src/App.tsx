@@ -1,33 +1,30 @@
-import { useState, useEffect } from 'react';
-import { AppShell, MantineProvider, Title, Box } from '@mantine/core';
-import { Header } from './components/Header/Header';
-import { ProductList } from './components/ProductList/ProductList';
-import { useCart } from './hooks/useCart';
-import { fetchProducts } from './utils/api';
-import type { Product } from './types';
+import { useEffect } from 'react'
+import { AppShell, MantineProvider, Title, Box } from '@mantine/core'
+import { Header } from './components/Header/Header'
+import { ProductList } from './components/ProductList/ProductList'
+import { useAppDispatch, useAppSelector } from './hooks/redux'
+import { fetchProducts } from './features/products/productsSlice'
+import { addToCart, clearCart } from './features/cart/cartSlice'
+import type { Product } from './types'
 
 function App() {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const dispatch = useAppDispatch()
 
-  const { cart, addToCart, clearCart } = useCart();
+  // Получаем данные из Redux store
+  const { items: products, loading, error } = useAppSelector((state) => state.products)
+  const cart = useAppSelector((state) => state.cart)
 
   useEffect(() => {
-    const loadProducts = async () => {
-      try {
-        setLoading(true);
-        const data = await fetchProducts();
-        setProducts(data);
-      } catch (err) {
-        setError(err instanceof Error ? err.message : 'Failed to load products');
-      } finally {
-        setLoading(false);
-      }
-    };
+    dispatch(fetchProducts())
+  }, [dispatch])
 
-    loadProducts();
-  }, []);
+  const handleAddToCart = (product: Product, quantity: number) => {
+    dispatch(addToCart({ product, quantity }))
+  }
+
+  const handleClearCart = () => {
+    dispatch(clearCart())
+  }
 
   return (
     <MantineProvider>
@@ -46,7 +43,7 @@ function App() {
         }}
       >
         <AppShell.Header>
-          <Header cart={cart} onClearCart={clearCart} />
+          <Header cart={cart} onClearCart={handleClearCart} />
         </AppShell.Header>
 
         <AppShell.Main>
@@ -59,12 +56,12 @@ function App() {
             products={products}
             loading={loading}
             error={error}
-            onAddToCart={addToCart}
+            onAddToCart={handleAddToCart}
           />
         </AppShell.Main>
       </AppShell>
     </MantineProvider>
-  );
+  )
 }
 
-export default App;
+export default App

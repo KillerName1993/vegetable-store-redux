@@ -26,7 +26,7 @@ export const Header: React.FC<HeaderProps> = ({ cart, onClearCart }) => {
    return (
       <Group justify="space-between" style={{ height: '100%' }}>
          <Group gap="xs" style={{ marginLeft: '20px', marginTop: '-5px' }}>
-            <Title order={3} c="dark" fw={700}>
+            <Title order={3} c="dark" fw={600}>
                Vegetable
             </Title>
             <Box
@@ -34,16 +34,18 @@ export const Header: React.FC<HeaderProps> = ({ cart, onClearCart }) => {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  width: '40px',
-                  height: '40px',
-                  borderRadius: '50%',
-                  backgroundColor: 'green',
+                  width: '60px',
+                  height: '30px',
+                  borderRadius: '20px',
+                  backgroundColor: 'var(--mantine-color-green-7)',
                   color: 'white',
-                  fontSize: '14px',
-                  fontWeight: '600'
+                  fontSize: '16px',
+                  fontWeight: '600',
+                  marginLeft: '-5px',
+                  zIndex: 1,
                }}
             >
-               shop
+               SHOP
             </Box>
          </Group>
 
@@ -79,7 +81,10 @@ export const Header: React.FC<HeaderProps> = ({ cart, onClearCart }) => {
                </Button>
             </Popover.Target>
 
-            <Popover.Dropdown style={{ minWidth: 'auto', width: '200px', padding: '20px' }}>
+            <Popover.Dropdown style={{
+               minWidth: 'auto', width: '200px', padding: '20px', maxHeight: '200px',
+               overflowY: 'auto',
+            }}>
                <Stack gap="sm">
                   {/* Показываем заголовок только если есть товары */}
                   {cart.items.length > 0 && (
