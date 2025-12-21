@@ -1,0 +1,13 @@
+/* components/ProductList/ProductList.module.css */
+
+.productListContainer {
+   position: relative;
+   margin-top: 30px;
+}
+
+.productsGrid {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 24px;
+   justify-content: center;
+}

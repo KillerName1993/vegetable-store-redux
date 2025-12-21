@@ -10,11 +10,12 @@ import {
    Center,
    Skeleton,
 } from '@mantine/core';
-import { IconPlus, IconMinus, IconShoppingCart } from '@tabler/icons-react';
+import { IconPlus, IconMinus } from '@tabler/icons-react';
 import type { Product } from '../../types';
+import classes from './ProductCard.module.css';
 
 interface ProductCardProps {
-   product: Product | null; // Может быть null при загрузке
+   product: Product | null;
    onAddToCart: (product: Product, quantity: number) => void;
    loading?: boolean;
 }
@@ -49,106 +50,57 @@ export const ProductCard: React.FC<ProductCardProps> = ({
    // Если карточка загружается, показываем скелетон
    if (loading || !product) {
       return (
-         <Card
-            shadow="sm"
-            padding="md"
-            radius="md"
-            style={{
-               width: '280px',
-               opacity: 0.7,
-            }}
-         >
-            {/* Скелетон для изображения */}
-            <Card.Section style={{ padding: '15px' }}>
+         <Card className={classes.skeletonCard}>
+            <Card.Section className={classes.imageSection}>
                <Center>
                   <Skeleton height={200} width="100%" radius="md" />
                </Center>
             </Card.Section>
 
-            {/* Скелетон для названия и счетчика */}
-            <Group justify="space-between" mt="md" wrap="nowrap">
-               <div style={{ flex: 1 }}>
-                  <Skeleton height={20} width="80%" radius="sm" />
-                  <Skeleton height={16} width="40%" mt="xs" radius="sm" />
-               </div>
-               <Group gap="xs" wrap="nowrap">
-                  <Skeleton height={32} width={32} radius="sm" />
-                  <Skeleton height={32} width={40} radius="sm" />
-                  <Skeleton height={32} width={32} radius="sm" />
+            <div style={{ flex: 1 }}>
+               <Group justify="space-between" wrap="nowrap">
+                  <div style={{ flex: 1 }}>
+                     <Skeleton height={20} width="80%" radius="sm" />
+                     <Skeleton height={16} width="40%" mt="xs" radius="sm" />
+                  </div>
+                  <Group gap="xs" wrap="nowrap">
+                     <Skeleton height={32} width={32} radius="sm" />
+                     <Skeleton height={32} width={40} radius="sm" />
+                     <Skeleton height={32} width={32} radius="sm" />
+                  </Group>
                </Group>
-            </Group>
 
-            {/* Скелетон для цены и кнопки */}
-            <Group justify="space-between" mt="sm" wrap="nowrap" gap="md">
-               <div style={{ flexShrink: 0 }}>
-                  <Skeleton height={28} width={60} radius="sm" />
-                  <Skeleton height={20} width={80} mt="xs" radius="sm" />
-               </div>
-               <Skeleton height={36} width={120} radius="md" />
-            </Group>
+               <Group justify="space-between" mt="sm" wrap="nowrap" gap="md">
+                  <div style={{ flexShrink: 0 }}>
+                     <Skeleton height={28} width={60} radius="sm" />
+                     <Skeleton height={20} width={80} mt="xs" radius="sm" />
+                  </div>
+                  <Skeleton height={36} width={120} radius="md" />
+               </Group>
+            </div>
 
-            {/* Анимированные точки загрузки */}
-            <Center mt="md">
-               <div style={{ display: 'flex', gap: '4px' }}>
+            <Center>
+               <div className={classes.loadingDots}>
                   {[0, 1, 2].map((index) => (
                      <div
                         key={index}
-                        style={{
-                           width: '8px',
-                           height: '8px',
-                           borderRadius: '50%',
-                           backgroundColor: 'var(--mantine-color-green-6)',
-                           animation: `bounce 1.4s infinite ease-in-out`,
-                           animationDelay: `${index * 0.16}s`,
-                           opacity: 0.6,
-                        }}
+                        className={classes.loadingDot}
+                        style={{ animationDelay: `${index * 0.16}s` }}
                      />
                   ))}
                </div>
             </Center>
-
-            <style>
-               {`
-            @keyframes bounce {
-              0%, 80%, 100% { 
-                transform: scale(0);
-              } 
-              40% { 
-                transform: scale(1);
-              }
-            }
-          `}
-            </style>
          </Card>
       );
    }
 
-   // Функция для обрезки " - 1 Kg" из названия
    const getCleanProductName = (name: string) => {
       return name.replace(' - 1 Kg', '').replace(' - 1kg', '');
    };
 
-   // Обычная карточка когда загружена
    return (
-      <Card
-         shadow="sm"
-         padding="md"
-         radius="md"
-         style={{
-            transition: 'transform 0.2s, box-shadow 0.2s',
-            width: '280px',
-         }}
-         onMouseEnter={(e) => {
-            e.currentTarget.style.transform = 'translateY(-4px)';
-            e.currentTarget.style.boxShadow = '0 8px 25px rgba(0, 0, 0, 0.15)';
-         }}
-         onMouseLeave={(e) => {
-            e.currentTarget.style.transform = 'translateY(0)';
-            e.currentTarget.style.boxShadow = 'var(--mantine-shadow-sm)';
-         }}
-      >
-         {/* Адаптивное изображение с лоадером */}
-         <Card.Section style={{ padding: '15px' }}>
+      <Card className={classes.card}>
+         <Card.Section className={classes.imageSection}>
             <Center>
                {!imageLoaded && (
                   <Skeleton height={200} width="100%" radius="md" />
@@ -159,71 +111,79 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                   height={200}
                   alt={product.name}
                   fit="contain"
-                  style={{
-                     maxWidth: '200px',
-                     objectFit: 'contain',
-                     display: imageLoaded ? 'block' : 'none'
-                  }}
+                  className={classes.productImage}
+                  style={{ display: imageLoaded ? 'block' : 'none' }}
                   onLoad={handleImageLoad}
                />
             </Center>
          </Card.Section>
 
-         <Group justify="space-between" mt="md" wrap="nowrap">
-            <div style={{ flex: 1 }}>
-               <Text fw={600} size="lg" lineClamp={1} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span>{getCleanProductName(product.name)}</span>
-                  <Text span size="sm" c="dimmed" style={{ marginLeft: '8px' }}>
-                     1kg
+         <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+            <Group justify="space-between" wrap="nowrap" mb="md">
+               <div style={{ flex: 1 }}>
+                  <Text className={classes.productName} lineClamp={1}>
+                     <span>{getCleanProductName(product.name)}</span>
+                     <Text span className={classes.productWeight}>
+                        1kg
+                     </Text>
                   </Text>
-               </Text>
-            </div>
+               </div>
 
-            <Group gap="xs" wrap="nowrap">
-               <ActionIcon
-                  size="sm"
-                  variant="light"
-                  color="dark"
-                  onClick={handleDecrement}
-                  disabled={quantity <= 1}
-                  aria-label="decrement"
-               >
-                  <IconMinus size={14} />
-               </ActionIcon>
+               <Group gap="xs" wrap="nowrap">
+                  <ActionIcon
+                     className={classes.quantityButton}
+                     variant="light"
+                     color="dark"
+                     onClick={handleDecrement}
+                     disabled={quantity <= 1}
+                     aria-label="decrement"
+                  >
+                     <IconMinus size={14} />
+                  </ActionIcon>
 
-               <Text size="sm" style={{ minWidth: 20, textAlign: 'center' }}>
-                  {quantity}
-               </Text>
+                  <Text className={classes.quantityText}>
+                     {quantity}
+                  </Text>
 
-               <ActionIcon size="sm" variant="light" color="dark" onClick={handleIncrement} aria-label="increment">
-                  <IconPlus size={14} />
-               </ActionIcon>
+                  <ActionIcon
+                     className={classes.quantityButton}
+                     variant="light"
+                     color="dark"
+                     onClick={handleIncrement}
+                     aria-label="increment"
+                  >
+                     <IconPlus size={14} />
+                  </ActionIcon>
+               </Group>
             </Group>
-         </Group>
 
-         <Group justify="space-between" mt="sm" wrap="nowrap" gap="md">
-            <div style={{ flexShrink: 0 }}>
-               <Text fw={600} size="xl">
-                  ${product.price}
-               </Text>
-               {product.bestseller && (
-                  <Badge color="green" variant="light" size="sm">
-                     Bestseller
-                  </Badge>
-               )}
+            <div style={{ marginTop: 'auto' }}>
+               <Group justify="space-between" wrap="nowrap" gap="md">
+                  <div>
+                     <Text className={classes.productPrice}>
+                        ${product.price}
+                     </Text>
+                     {product.bestseller && (
+                        <Badge color="green" variant="light" size="sm">
+                           Bestseller
+                        </Badge>
+                     )}
+                  </div>
+
+                  <Button
+                     className={classes.addToCartButton}
+                     onClick={handleAddToCart}
+                     rightSection={
+                        <div className={classes.cartIconContainer}>
+                           <div className={classes.cartIcon} />
+                        </div>
+                     }
+                  >
+                     Add to Cart
+                  </Button>
+               </Group>
             </div>
-
-            <Button
-               variant="light"
-               color="green"
-               size="sm"
-               onClick={handleAddToCart}
-               style={{ flex: 1, maxWidth: 'none' }}
-               rightSection={<IconShoppingCart size={16} />}
-            >
-               Add to Cart
-            </Button>
-         </Group>
+         </div>
       </Card>
    );
 };

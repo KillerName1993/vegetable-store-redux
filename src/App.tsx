@@ -4,7 +4,7 @@ import { Header } from './components/Header/Header'
 import { ProductList } from './components/ProductList/ProductList'
 import { useAppDispatch, useAppSelector } from './hooks/redux'
 import { fetchProducts } from './features/products/productsSlice'
-import { addToCart, clearCart } from './features/cart/cartSlice'
+import { addToCart } from './features/cart/cartSlice'
 import type { Product } from './types'
 
 function App() {
@@ -22,28 +22,29 @@ function App() {
     dispatch(addToCart({ product, quantity }))
   }
 
-  const handleClearCart = () => {
-    dispatch(clearCart())
-  }
+
 
   return (
     <MantineProvider>
       <AppShell
         padding="md"
-        header={{ height: 80 }}
+        header={{ height: 59 }} // Изменяем высоту
         styles={{
           main: {
-            paddingTop: '90px',
+            paddingTop: '70px', // Уменьшаем отступ
             backgroundColor: 'var(--mantine-color-gray-0)',
           },
           header: {
             border: 'none',
             boxShadow: 'none',
+            backgroundColor: '#FFFFFF', // Добавляем белый фон
+            height: '59px !important',
           },
         }}
       >
         <AppShell.Header>
-          <Header cart={cart} onClearCart={handleClearCart} />
+          {/* УБИРАЕМ onClearCart из пропсов */}
+          <Header cart={cart} />
         </AppShell.Header>
 
         <AppShell.Main>

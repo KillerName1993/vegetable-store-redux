@@ -3,6 +3,7 @@ import { Alert } from '@mantine/core';
 import { IconAlertCircle } from '@tabler/icons-react';
 import type { Product } from '../../types';
 import { ProductCard } from '../ProductCard/ProductCard';
+import classes from './ProductList.module.css';
 
 interface ProductListProps {
    products: Product[];
@@ -33,16 +34,8 @@ export const ProductList: React.FC<ProductListProps> = ({
    // Если загружаем, показываем 8 скелетонов
    if (loading) {
       return (
-         <div style={{
-            position: 'relative',
-            marginTop: '30px',
-         }}>
-            <div style={{
-               display: 'flex',
-               flexWrap: 'wrap',
-               gap: '24px',
-               justifyContent: 'center'
-            }}>
+         <div className={classes.productListContainer}>
+            <div className={classes.productsGrid}>
                {Array.from({ length: 8 }, (_, index) => (
                   <ProductCard
                      key={`skeleton-${index}`}
@@ -58,16 +51,8 @@ export const ProductList: React.FC<ProductListProps> = ({
 
    // Когда загрузилось, показываем реальные продукты
    return (
-      <div style={{
-         position: 'relative',
-         marginTop: '30px',
-      }}>
-         <div style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: '24px',
-            justifyContent: 'center'
-         }}>
+      <div className={classes.productListContainer}>
+         <div className={classes.productsGrid}>
             {products.map((product) => (
                <ProductCard
                   key={product.id}

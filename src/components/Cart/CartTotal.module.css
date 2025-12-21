@@ -1,0 +1,56 @@
+/* components/Cart/CartTotal.module.css */
+
+.cartTotalContainer {
+   width: 100%;
+   height: 36px;
+   display: flex;
+   flex-direction: column;
+   gap: 12px;
+   opacity: 1;
+   margin-top: 16px;
+}
+
+.cartDivider {
+   width: 100%;
+   height: 0px;
+   border: 1px solid #DEE2E6;
+   opacity: 1;
+}
+
+.totalContent {
+   width: 100%;
+   height: 24px;
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   opacity: 1;
+}
+
+.totalLabel {
+   width: 39px;
+   height: 24px;
+   font-family: 'Inter', sans-serif;
+   font-weight: 600;
+   font-size: 16px;
+   line-height: 24px;
+   letter-spacing: 0%;
+   color: #000000;
+   text-align: center;
+   opacity: 1;
+   white-space: nowrap;
+}
+
+.totalValue {
+   width: auto;
+   /* будет адаптироваться под сумму */
+   height: 24px;
+   font-family: 'Inter', sans-serif;
+   font-weight: 600;
+   font-size: 16px;
+   line-height: 24px;
+   letter-spacing: 0%;
+   color: #000000;
+   text-align: center;
+   opacity: 1;
+   white-space: nowrap;
+}

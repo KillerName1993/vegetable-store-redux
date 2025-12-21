@@ -1,149 +1,94 @@
 import { useState } from 'react';
-import {
-   Group,
-   Title,
-   Button,
-   Badge,
-   Popover,
-   Text,
-   Stack,
-   Divider,
-   Box,
-   Center,
-   Image,
-} from '@mantine/core';
-import { IconShoppingCart } from '@tabler/icons-react';
 import type { CartState } from '../../types';
+import { useAppDispatch } from '../../hooks/redux';
+import { updateQuantity, removeFromCart } from '../../features/cart/cartSlice';
+import { Logo } from './Logo';
+import { CartItem } from '../Cart/CartItem';
+import { CartTotal } from '../Cart/CartTotal';
+import classes from './Header.module.css';
 
 interface HeaderProps {
    cart: CartState;
-   onClearCart: () => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ cart, onClearCart }) => {
+export const Header: React.FC<HeaderProps> = ({ cart }) => {
    const [cartOpened, setCartOpened] = useState(false);
+   const dispatch = useAppDispatch();
+
+   const handleIncrease = (productId: number, currentQuantity: number) => {
+      dispatch(updateQuantity({ productId, quantity: currentQuantity + 1 }));
+   };
+
+   const handleDecrease = (productId: number, currentQuantity: number) => {
+      if (currentQuantity <= 1) {
+         dispatch(removeFromCart(productId));
+      } else {
+         dispatch(updateQuantity({ productId, quantity: currentQuantity - 1 }));
+      }
+   };
+
+   const toggleCart = () => {
+      setCartOpened((prev) => !prev);
+   };
 
    return (
-      <Group justify="space-between" style={{ height: '100%' }}>
-         <Group gap="xs" style={{ marginLeft: '20px', marginTop: '-5px' }}>
-            <Title order={3} c="dark" fw={600}>
-               Vegetable
-            </Title>
-            <Box
-               style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  width: '60px',
-                  height: '30px',
-                  borderRadius: '20px',
-                  backgroundColor: 'var(--mantine-color-green-7)',
-                  color: 'white',
-                  fontSize: '16px',
-                  fontWeight: '600',
-                  marginLeft: '-5px',
-                  zIndex: 1,
-               }}
+      <header className={classes.header}>
+         <div className={classes.logoWrapper}>
+            <Logo />
+         </div>
+
+         <div className={classes.cartContainer}>
+            <button
+               className={`${classes.cartButton} ${cart.itemCount > 0 ? classes.hasItems : ''}`}
+               onClick={toggleCart}
+               type="button"
             >
-               SHOP
-            </Box>
-         </Group>
-
-         <Popover
-            opened={cartOpened}
-            onClose={() => setCartOpened(false)}
-            position="bottom-end"
-         >
-            <Popover.Target>
-               <Button
-                  variant="filled"
-                  color="green"
-                  size="md"
-                  onClick={() => setCartOpened((o) => !o)}
-                  rightSection={<IconShoppingCart size={18} />}
-                  style={{ position: 'relative', marginRight: '20px' }}
-               >
-                  {/* Бейдж перед словом Cart */}
-                  {cart.itemCount > 0 && (
-                     <Badge
-                        size="xs"
-                        color="red"
-                        style={{
-                           position: 'relative',
-                           marginRight: '8px',
-                           pointerEvents: 'none'
-                        }}
-                     >
+               {cart.itemCount > 0 && (
+                  <div className={classes.cartItemsBadge}>
+                     <div className={classes.cartBadgeNumber}>
                         {cart.itemCount}
-                     </Badge>
-                  )}
-                  Cart
-               </Button>
-            </Popover.Target>
+                     </div>
+                  </div>
+               )}
 
-            <Popover.Dropdown style={{
-               minWidth: 'auto', width: '200px', padding: '20px', maxHeight: '200px',
-               overflowY: 'auto',
-            }}>
-               <Stack gap="sm">
-                  {/* Показываем заголовок только если есть товары */}
-                  {cart.items.length > 0 && (
-                     <>
-                        <Group justify="space-between">
-                           <Text fw={500}>Cart ({cart.itemCount})</Text>
-                           <Text fw={500}>${cart.total.toFixed(2)}</Text>
-                        </Group>
-                        <Divider />
-                     </>
-                  )}
+               <span className={classes.cartButtonText}>Cart</span>
 
+               <div className={classes.cartIconContainer}>
+                  <div className={classes.cartIcon} />
+               </div>
+            </button>
+
+            {/* Выпадающая корзина - закрывается только при клике на кнопку Cart */}
+            <div className={`${classes.cartDropdown} ${cartOpened ? classes.cartDropdownOpen : ''}`}>
+               <div className={classes.cartContent}>
                   {cart.items.length === 0 ? (
-                     <Box style={{ textAlign: 'center' }}>
-                        {/* Грустная тележка из файла - уменьшенный размер */}
-                        <Center>
-                           <Image
-                              src="empty-cart.svg"
-                              width={100}
-                              height={92}
-                              alt="Empty cart"
-                              style={{ marginBottom: '15px' }}
-                           />
-                        </Center>
-                        <Text c="dimmed" ta="center" size="lg" fw={600} mb="xs">
-                           Your cart is empty
-                        </Text>
-                        <Text c="dimmed" ta="center" size="sm">
-                           Add some vegetables!
-                        </Text>
-                     </Box>
+                     <div className={classes.emptyCartContainer}>
+                        <div className={classes.emptyCartImage} />
+                        <div className={classes.emptyCartText}>You cart is empty!</div>
+                     </div>
                   ) : (
                      <>
-                        {cart.items.map((item) => (
-                           <Group key={item.product.id} justify="space-between">
-                              <Text size="sm">
-                                 {item.product.name} × {item.quantity}
-                              </Text>
-                              <Text size="sm" fw={500}>
-                                 ${(item.product.price * item.quantity).toFixed(2)}
-                              </Text>
-                           </Group>
-                        ))}
+                        <div className={classes.cartItemsContainer}>
+                           {cart.items.map((item, index) => (
+                              <div key={item.product.id}>
+                                 <CartItem
+                                    item={item}
+                                    onIncrease={() => handleIncrease(item.product.id, item.quantity)}
+                                    onDecrease={() => handleDecrease(item.product.id, item.quantity)}
+                                 />
+                                 {index < cart.items.length - 1 && (
+                                    <div className={classes.cartDivider} />
+                                 )}
+                              </div>
+                           ))}
+                        </div>
 
-                        <Button
-                           color="red"
-                           size="xs"
-                           onClick={() => {
-                              onClearCart();
-                              setCartOpened(false);
-                           }}
-                        >
-                           Clear Cart
-                        </Button>
+                        <CartTotal total={cart.total} />
                      </>
                   )}
-               </Stack>
-            </Popover.Dropdown>
-         </Popover>
-      </Group>
+               </div>
+            </div>
+         </div>
+      </header>
    );
 };

@@ -1,0 +1,202 @@
+/* components/Cart/CartItem.module.css */
+
+.cartItemContainer {
+   width: 100%;
+   height: 80px;
+   gap: 16px;
+   opacity: 1;
+   margin-bottom: 16px;
+}
+
+.cartItemContent {
+   width: 100%;
+   height: 64px;
+   display: flex;
+   gap: 12px;
+   opacity: 1;
+}
+
+.itemImageContainer {
+   width: 64px;
+   height: 64px;
+   opacity: 1;
+}
+
+.itemImage {
+   width: 64px;
+   height: 64px;
+   border-radius: 6px;
+   object-fit: cover;
+}
+
+/* Контейнер информации о товаре */
+.itemInfo {
+   width: 320px;
+   height: 62px;
+   display: flex;
+   flex-direction: column;
+   gap: 4px;
+   opacity: 1;
+}
+
+/* Первое поле: Название и вес */
+.nameWeightContainer {
+   width: 320px;
+   height: 28px;
+   display: flex;
+   flex-direction: column;
+   gap: 4px;
+   opacity: 1;
+}
+
+.nameWeightContent {
+   width: 320px;
+   height: 28px;
+   display: flex;
+   align-items: center;
+   gap: 12px;
+   opacity: 1;
+}
+
+.productName {
+   width: auto;
+   /* будет адаптироваться под текст */
+   height: 28px;
+   font-family: 'Inter', sans-serif;
+   font-weight: 600;
+   font-size: 18px;
+   line-height: 155%;
+   letter-spacing: 0%;
+   color: #212529;
+   opacity: 1;
+   display: flex;
+   align-items: center;
+}
+
+.productWeight {
+   width: auto;
+   /* будет адаптироваться */
+   height: 20px;
+   font-family: 'Open Sans', sans-serif;
+   font-weight: 600;
+   font-size: 14px;
+   line-height: 20px;
+   letter-spacing: 0%;
+   color: #868E96;
+   opacity: 1;
+   display: flex;
+   align-items: center;
+   margin-top: 2px;
+   /* для вертикального выравнивания */
+}
+
+/* Второе поле: Цена и управление количеством */
+.priceQuantityContainer {
+   width: 320px;
+   height: 30px;
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   opacity: 1;
+}
+
+.productPrice {
+   width: auto;
+   height: 24px;
+   font-family: 'Inter', sans-serif;
+   font-weight: 600;
+   font-size: 20px;
+   line-height: 24px;
+   letter-spacing: 0%;
+   color: #212529;
+   opacity: 1;
+   display: flex;
+   align-items: center;
+}
+
+/* Управление количеством */
+.quantityControl {
+   width: 90px;
+   height: 30px;
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   opacity: 1;
+}
+
+
+.decreaseButton,
+.increaseButton {
+   width: 30px;
+   height: 30px;
+   border-radius: 8px;
+   background: #DEE2E6;
+   border: none;
+   opacity: 1;
+   cursor: pointer;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   padding: 0;
+   transition: background-color 0.2s;
+}
+
+.decreaseButton:hover,
+.increaseButton:hover {
+   background: #CED4DA;
+}
+
+/* Контейнер для иконки внутри кнопки */
+.buttonIconContainer {
+   width: 12px;
+   height: 12px;
+   position: relative;
+   opacity: 1;
+}
+
+/* Иконка минуса (горизонтальная линия) */
+.minusIcon {
+   position: absolute;
+   width: 12px;
+   height: 2px;
+   top: 5px;
+   /* (12px - 2px) / 2 = 5px */
+   left: 0;
+   background: #212529;
+   opacity: 1;
+}
+
+/* Иконка плюса (крест) */
+.plusIcon {
+   position: absolute;
+   width: 12px;
+   height: 12px;
+   top: 0;
+   left: 0;
+   opacity: 1;
+}
+
+.plusIcon::before,
+.plusIcon::after {
+   content: '';
+   position: absolute;
+   background: #212529;
+}
+
+/* Горизонтальная линия плюса */
+.plusIcon::before {
+   width: 12px;
+   height: 2px;
+   top: 5px;
+   /* (12px - 2px) / 2 = 5px */
+   left: 0;
+}
+
+/* Вертикальная линия плюса */
+.plusIcon::after {
+   width: 2px;
+   height: 12px;
+   top: 0;
+   left: 5px;
+   /* (12px - 2px) / 2 = 5px */
+}
