@@ -43,7 +43,7 @@ export const CartItem: React.FC<CartItemProps> = ({
                   </div>
                </div>
 
-               {/* Второе поле: Цена и управление количеством */}
+
                {/* Второе поле: Цена и управление количеством */}
                <div className={classes.priceQuantityContainer}>
                   <div className={classes.productPrice}>
