@@ -31,12 +31,24 @@
 
 /* Название продукта */
 .productName {
-   display: flex;
-   align-items: center;
-   gap: 8px;
+   font-family: 'Inter', sans-serif !important;
+   font-weight: 600 !important;
+   font-size: 18px !important;
+   line-height: 155% !important;
+   letter-spacing: 0% !important;
+   color: #212529 !important;
+   display: flex !important;
+   align-items: center !important;
+   gap: 8px !important;
 }
 
 .productWeight {
+   font-family: 'Open Sans', sans-serif !important;
+   font-weight: 600 !important;
+   font-size: 14px !important;
+   line-height: 20px !important;
+   letter-spacing: 0% !important;
+   color: #868E96 !important;
    margin-left: 8px !important;
 }
 
